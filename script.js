@@ -134,3 +134,55 @@ window.addEventListener ("click", function(event) {
         closeAbout()
     }
 });
+
+/* Contact Form: kirim melalui Formspree tanpa meninggalkan halaman */
+const contactForm = document.getElementById("contact-form");
+
+if (contactForm) {
+    contactForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const statusMessage = document.getElementById("form-status");
+        const submitButton = contactForm.querySelector('input[type="submit"]');
+
+        if (!statusMessage || !submitButton) return;
+
+        submitButton.disabled = true;
+        submitButton.value = "Sending...";
+        statusMessage.textContent = "";
+        statusMessage.style.marginTop = "1.5rem";
+        statusMessage.style.textAlign = "center";
+
+        try {
+            const response = await fetch(contactForm.action, {
+                method: "POST",
+                body: new FormData(contactForm),
+                headers: { "Accept": "application/json" }
+            });
+
+            if (response.ok) {
+                statusMessage.textContent =
+                    "Pesan berhasil dikirim! Terima kasih sudah menghubungi saya.";
+                statusMessage.style.color = "#55d6d2";
+                contactForm.reset();
+            } else {
+                let errorMessage = "Pesan gagal dikirim. Silakan coba lagi.";
+                try {
+                    const result = await response.json();
+                    if (result.errors && result.errors.length > 0) {
+                        errorMessage = result.errors.map(error => error.message).join(" ");
+                    }
+                } catch (_) {}
+                statusMessage.textContent = errorMessage;
+                statusMessage.style.color = "#ff6b6b";
+            }
+        } catch (error) {
+            statusMessage.textContent =
+                "Koneksi bermasalah. Periksa internet lalu coba lagi.";
+            statusMessage.style.color = "#ff6b6b";
+        } finally {
+            submitButton.disabled = false;
+            submitButton.value = "Send Message";
+        }
+    });
+}

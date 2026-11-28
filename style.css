@@ -778,3 +778,16 @@ span {
     object-fit: contain;
     border-radius: 10px;
 }
+
+#form-status {
+    margin-top: 15px;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+#contact-form 
+input[type="submit"]:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
