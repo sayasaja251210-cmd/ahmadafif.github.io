@@ -473,11 +473,11 @@ span {
         margin-bottom: 3rem;
     }
 
-    .portofolio h2 {
+    .portfolio h2 {
         margin-bottom: 3rem;
     }
 
-    .portofolio-container {
+    .portfolio-container {
         grid-template-columns: repeat(2, 1fr);
     }
 }
@@ -685,3 +685,96 @@ span {
 .about-close:hover {
     color: #0ef;
 } 
+
+/* Certificates Section */
+.certificates {
+    background: var(--bg-color);
+}
+
+.certificates h2 {
+    margin-bottom: 1.5rem;
+}
+
+.certificates-intro {
+    text-align: center;
+    font-size: 1.6rem;
+    color: #d5d9e0;
+    margin: 0 auto 4rem;
+}
+
+.certificates-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem;
+}
+
+.certificate-box {
+    background: var(--second-bg-color);
+    border: .2rem solid transparent;
+    border-radius: 1.8rem;
+    overflow: hidden;
+    transition: .3s ease;
+}
+
+.certificate-box:hover {
+    border-color: var(--main-color);
+    transform: translateY(-.5rem);
+}
+
+.certificate-placeholder {
+    min-height: 19rem;
+    padding: 2.5rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: #28313e;
+    border: .2rem dashed rgba(0, 238, 255, .45);
+    margin: 1.2rem;
+    border-radius: 1.2rem;
+}
+
+.certificate-placeholder i {
+    font-size: 5rem;
+    color: var(--main-color);
+    margin-bottom: 1rem;
+}
+
+.certificate-placeholder h3,
+.certificate-info h3 {
+    font-size: 2rem;
+}
+
+.certificate-placeholder p,
+.certificate-info p {
+    font-size: 1.4rem;
+    color: #d5d9e0;
+    margin-top: .7rem;
+}
+
+.certificate-info {
+    padding: 1rem 2rem 2rem;
+    text-align: center;
+}
+
+/* Tablet and mobile layout */
+@media (max-width: 768px) {
+    .certificates-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 617px) {
+    .certificates-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+.certificate-placeholder img {
+    width: 100%;
+    height: 100%;
+    max-height: 250px;
+    object-fit: contain;
+    border-radius: 10px;
+}
