@@ -56,7 +56,7 @@ const projectData = {
     project1: { image: "portfolio1.png", title: "Proyek Ketahanan Pangan", description: "Proyek ketahanan pangan ini merupakan kegiatan menanam dan merawat tanaman kangkung sebagai salah satu upaya memanfaatkan lahan yang tersedia untuk menghasilkan bahan pangan secara mandiri." },
     project2: { image: "portfolio2.jpg", title: "Proyek Ketahanan Pangan", description: "Proyek ini merupakan kegiatan penanaman dan perawatan berbagai jenis tanaman. Kegiatan ini bertujuan untuk mempelajari cara merawat tanaman, menjaga lingkungan, serta meningkatkan kepedulian terhadap lingkungan yang hijau dan bersih ." },
     project3: { image: "portfolio3.jpg", title: "Kalkulator Sederhana", description: "Kalkulator sederhana berbasis Python yang dibuat menggunakan Google Colab untuk melakukan operasi matematika dasar." },
-    project4: { image: "portfolio4.jpg", title: "", description: "" },
+    project4: { image: "portfolio4.png", title: "Basic Java Programming", description: "Mempelajari dasar-dasar pemrograman Java, mulai dari penggunaan variabel, tipe data, operator, percabangan, hingga perulangan untuk membuat program sederhana." },
     project5: { image: "portfolio5.jpg", title: "", description: "" },
     project6: { image: "portfolio6.jpg", title: "", description: "" }
 };
